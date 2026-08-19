@@ -1,0 +1,104 @@
+#include<iostream>
+#include<stdio.h>
+using namespace std;
+class stack 
+{
+  private:
+  int capacity;
+  int top;
+  int *ptr;
+  public:
+  stack(int);
+  ~stack();
+  bool isfull();
+  void push(int);
+  bool isEmpty();
+  int peek();
+  int pop();
+  void reverse();
+  int minvalue();
+};
+stack::stack(int cap)
+{
+    capacity=cap;
+    top=-1;
+    ptr=new int[capacity];
+}
+bool stack::isfull()
+{
+    return top==capacity-1;
+}
+void stack::push(int data)
+{
+    if(isfull())
+    cout<<"\nStack overflow";
+    else
+    {
+        top++;
+        ptr[top]=data;
+    }
+}
+bool stack::isEmpty()
+{
+    return top==-1;
+}
+int stack::peek()
+{
+    try{
+        if(top==-1)
+        throw 1;
+        return ptr[top];
+    }
+    catch(int e)
+    {
+        cout<<"\nEmpty Stack";
+        return -1;
+    }
+}
+int stack::pop()
+{
+    try{
+        if(top==-1)
+        throw 1;
+        top--;
+        return ptr[top];
+    }
+    catch(int e)
+    {
+        cout<<"\nEmpty Stack";
+        return -1;
+    }
+}
+void stack::reverse()
+{
+    int t;
+    for(int i=0;i<(top+1)/2;i++)
+    {
+        t=ptr[i];
+        ptr[i]=ptr[top-i];
+        ptr[top-i]=t;
+    }
+}
+int stack::minvalue()
+{
+    int temp;
+    if(top<0)
+    {
+    cout<<"\nEmpty Stack";
+    return -1;
+    }
+    else
+    {
+        temp=ptr[0];
+        for(int i=1;i<=top;i++)
+        {
+            if(ptr[i]<temp)
+            temp=ptr[i];
+        }
+        return temp;
+    }
+}
+stack::~stack()
+{
+    delete []ptr;
+}
